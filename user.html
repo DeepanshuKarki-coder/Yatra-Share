@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RideWave — Book a Ride</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1e1b4b;
+    --navy-mid: #2d2a6e;
+    --purple: #4f46e5;
+    --purple-light: #6366f1;
+    --lavender-bg: #eeeaf8;
+    --lavender-mid: #d4cef4;
+    --white: #ffffff;
+    --text-dark: #1a1835;
+    --text-muted: #6b7280;
+    --green: #22c55e;
+    --red: #ef4444;
+    --gold: #f59e0b;
+    --sidebar-w: 260px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--lavender-bg);
+    color: var(--text-dark);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: white;
+    min-height: 100vh;
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid var(--lavender-mid);
+    z-index: 50;
+  }
+
+  .sidebar-logo {
+    padding: 1.8rem 1.6rem 1.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--navy);
+    border-bottom: 1px solid var(--lavender-mid);
+    text-decoration: none;
+    display: block;
+  }
+  .sidebar-logo span { color: var(--purple); }
+
+  .sidebar-label {
+    padding: 1.4rem 1.6rem 0.5rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .sidebar-nav { list-style: none; padding: 0 0.8rem; }
+  .sidebar-nav li { margin-bottom: 0.2rem; }
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .sidebar-nav a:hover { background: var(--lavender-bg); color: var(--navy); }
+  .sidebar-nav a.active { background: var(--purple); color: white; }
+  .sidebar-nav .icon { font-size: 1.1rem; width: 22px; text-align: center; }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 1rem 0.8rem 1.5rem;
+    border-top: 1px solid var(--lavender-mid);
+  }
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .user-profile:hover { background: var(--lavender-bg); }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .user-info .name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+  .user-info .role { font-size: 0.72rem; color: var(--text-muted); }
+
+  /* MAIN */
+  .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--navy);
+    padding: 1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .topbar-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .topbar-icon {
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .topbar-icon:hover { background: rgba(255,255,255,0.2); }
+
+  .topbar-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .plus-btn {
+    width: 42px;
+    height: 42px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--navy);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .plus-btn:hover { transform: scale(1.1); }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .notif-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: white;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .notif-btn:hover { background: rgba(255,255,255,0.1); }
+  .notif-dot {
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 10px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+  }
+
+  /* CONTENT */
+  .content { padding: 2rem 2.5rem; flex: 1; }
+
+  .page-view { display: none; }
+  .page-view.active { display: block; }
+
+  /* ========== HOME PAGE ========== */
+  .home-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem;
+    box-shadow: 0 4px 20px rgba(30,27,75,0.06);
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 1.5rem;
+  }
+
+  .vehicle-select-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--lavender-bg);
+    border: 2px solid var(--lavender-mid);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .vehicle-select-row:focus-within { border-color: var(--purple); }
+
+  .vehicle-select-row select {
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    flex: 1;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .destination-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--lavender-bg);
+    border: 2px solid var(--lavender-mid);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .destination-row:focus-within { border-color: var(--purple); }
+  .destination-row input {
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    flex: 1;
+    outline: none;
+  }
+
+  .icon-btn {
+    width: 28px; height: 28px;
+    background: var(--lavender-mid);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--navy);
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { background: var(--purple); color: white; }
+
+  .btn-find {
+    width: 100%;
+    padding: 1rem;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 1.5rem;
+  }
+  .btn-find:hover { background: var(--navy); transform: translateY(-1px); }
+
+  .recent-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .recent-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--lavender-bg);
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 8px;
+    padding-left: 0.5rem;
+  }
+  .recent-item:hover { background: var(--lavender-bg); padding-left: 0.8rem; }
+  .recent-item:last-child { border-bottom: none; }
+
+  .recent-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .recent-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+  .recent-time { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* MAP MAIN */
+  .map-main {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 500px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(30,27,75,0.06);
+  }
+
+  .map-bg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8eaf0 0%, #dde0eb 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,70,229,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,70,229,0.07) 1px, transparent 1px);
+    background-size: 45px 45px;
+  }
+
+  .map-road { position: absolute; background: rgba(255,255,255,0.85); border-radius: 4px; }
+
+  .map-pin {
+    position: absolute;
+    background: var(--purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 15px rgba(79,70,229,0.5);
+    border: 3px solid white;
+    font-size: 0.7rem;
+  }
+
+  .map-vehicle {
+    position: absolute;
+    font-size: 2rem;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+    animation: vehicleFloat 3s ease-in-out infinite;
+  }
+  @keyframes vehicleFloat {
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-6px); }
+  }
+
+  .map-overlay {
+    position: absolute;
+    background: white;
+    border-radius: 14px;
+    padding: 0.6rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  /* ========== DRIVERS PAGE ========== */
+  .drivers-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 2rem;
+  }
+
+  .vehicle-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--lavender-bg);
+    border-radius: 12px;
+    padding: 0.4rem;
+  }
+
+  .vehicle-tab {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .vehicle-tab.active { background: white; color: var(--navy); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  .driver-card {
+    background: white;
+    border-radius: 18px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 12px rgba(30,27,75,0.06);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .driver-card:hover { border-color: var(--purple); transform: translateX(4px); }
+  .driver-card.selected { border-color: var(--purple); background: rgba(79,70,229,0.03); }
+
+  .driver-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .driver-avatar .av {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 0.95rem;
+  }
+
+  .online-dot {
+    position: absolute;
+    bottom: 2px; right: 2px;
+    width: 12px; height: 12px;
+    background: var(--green);
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+
+  .driver-info { flex: 1; }
+  .driver-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--navy); }
+  .driver-rating { font-size: 0.8rem; color: var(--gold); display: inline; }
+  .driver-type { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+  .driver-location { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
+  .driver-avail { font-size: 0.75rem; font-weight: 600; color: var(--green); margin-top: 0.2rem; }
+
+  .driver-arrow {
+    width: 32px; height: 32px;
+    background: var(--lavender-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--purple);
+    transition: all 0.2s;
+  }
+  .driver-card:hover .driver-arrow { background: var(--purple); color: white; }
+
+  /* ========== TRACKING PAGE ========== */
+  .tracking-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    height: calc(100vh - 140px);
+  }
+
+  .tracking-map {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    min-height: 500px;
+    box-shadow: 0 4px 20px rgba(30,27,75,0.06);
+  }
+
+  .arrival-bubble {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 18px;
+    padding: 1.2rem 2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    text-align: center;
+  }
+
+  .arrival-label { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+  .arrival-time {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--navy);
+    letter-spacing: -1px;
+  }
+
+  .driver-info-card {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 30px rgba(30,27,75,0.25);
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+  }
+
+  .driver-info-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .driver-info-av {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .dname { font-family: 'Poppins', sans-serif; font-weight: 700; color: white; font-size: 1.1rem; }
+  .drating { color: var(--gold); font-size: 0.82rem; }
+  .dtype { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+  .plate-badge {
+    display: inline-flex;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 0.4rem 0.9rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+  }
+
+  .vehicle-thumb { font-size: 3rem; margin-left: auto; }
+
+  .action-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  .action-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 16px;
+    padding: 1rem 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .action-btn:hover { background: rgba(255,255,255,0.18); }
+  .action-btn.cancel { background: rgba(239,68,68,0.2); }
+  .action-btn.cancel:hover { background: rgba(239,68,68,0.35); }
+
+  .action-btn .ab-icon { font-size: 1.2rem; }
+  .action-btn .ab-label { font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.7); }
+  .action-btn.cancel .ab-label { color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <a href="index.html" class="sidebar-logo">Ride<span>Wave</span></a>
+
+  <div class="sidebar-label">Navigation</div>
+  <ul class="sidebar-nav">
+    <li>
+      <a href="#" class="active" onclick="showPage('home', this)">
+        <span class="icon">🏠</span> Home
+      </a>
+    </li>
+    <li>
+      <a href="#" onclick="showPage('drivers', this)">
+        <span class="icon">🛺</span> Find Drivers
+      </a>
+    </li>
+    <li>
+      <a href="#" onclick="showPage('tracking', this)">
+        <span class="icon">📍</span> Track Ride
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-label">Account</div>
+  <ul class="sidebar-nav">
+    <li><a href="#"><span class="icon">👤</span> Profile</a></li>
+    <li><a href="#"><span class="icon">🧾</span> Ride History</a></li>
+    <li><a href="#"><span class="icon">⚙️</span> Settings</a></li>
+    <li><a href="index.html"><span class="icon">🔙</span> Home</a></li>
+  </ul>
+
+  <div class="sidebar-bottom">
+    <div class="user-profile">
+      <div class="avatar">AK</div>
+      <div class="user-info">
+        <div class="name">Arjun Kapoor</div>
+        <div class="role">Passenger · Member since 2023</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <!-- TOPBAR (dark, as per design) -->
+  <div class="topbar">
+    <a href="index.html" class="topbar-icon">←</a>
+    <div class="topbar-center">
+      <button class="plus-btn">+</button>
+    </div>
+    <div class="topbar-right">
+      <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+      <div class="avatar" style="width:36px;height:36px;font-size:0.78rem;">AK</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page-view active">
+      <div class="home-layout">
+        <!-- Left panel -->
+        <div class="card">
+          <div class="card-title">Enter Your Destination</div>
+
+          <!-- Vehicle selector -->
+          <div class="vehicle-select-row">
+            <span>🛺</span>
+            <select>
+              <option>Auto</option>
+              <option>Rikshaw</option>
+            </select>
+            <span style="color:var(--text-muted);font-size:0.8rem;">▾</span>
+          </div>
+
+          <!-- Destination input -->
+          <div class="destination-row">
+            <span style="color:var(--purple);">📍</span>
+            <input type="text" placeholder="Destination" id="destInput">
+            <button class="icon-btn">•••</button>
+          </div>
+
+          <button class="btn-find" onclick="findDrivers()">Find Drivers →</button>
+
+          <!-- Recent Requests -->
+          <div class="recent-title">Recent Requests</div>
+
+          <div class="recent-item" onclick="selectDest('Railway Station')">
+            <div class="recent-icon">📍</div>
+            <div>
+              <div class="recent-name">Railway Station</div>
+              <div class="recent-time">2 min ago</div>
+            </div>
+          </div>
+          <div class="recent-item" onclick="selectDest('Bus Stand')">
+            <div class="recent-icon">📍</div>
+            <div>
+              <div class="recent-name">Bus Stand</div>
+              <div class="recent-time">10 min ago</div>
+            </div>
+          </div>
+          <div class="recent-item" onclick="selectDest('City Center')">
+            <div class="recent-icon">📍</div>
+            <div>
+              <div class="recent-name">City Center</div>
+              <div class="recent-time">1 hour ago</div>
+            </div>
+          </div>
+          <div class="recent-item" onclick="selectDest('Market Road')">
+            <div class="recent-icon">📍</div>
+            <div>
+              <div class="recent-name">Market Road</div>
+              <div class="recent-time">3 hours ago</div>
+            </div>
+          </div>
+          <div class="recent-item" onclick="selectDest('Airport Road')">
+            <div class="recent-icon">📍</div>
+            <div>
+              <div class="recent-name">Airport Road</div>
+              <div class="recent-time">Yesterday</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="map-main">
+          <div class="map-bg">
+            <!-- Roads -->
+            <div class="map-road" style="width:100%;height:12px;top:40%;"></div>
+            <div class="map-road" style="width:12px;height:100%;top:0%;left:35%;"></div>
+            <div class="map-road" style="width:12px;height:100%;top:0%;left:65%;"></div>
+            <div class="map-road" style="width:100%;height:12px;top:70%;"></div>
+
+            <!-- Your location -->
+            <div class="map-pin" style="width:38px;height:38px;top:38%;left:33%;">📍</div>
+            <div class="map-overlay" style="top:28%;left:28%;">Your Location</div>
+
+            <!-- Destination -->
+            <div class="map-pin" style="width:38px;height:38px;bottom:22%;left:62%;background:var(--navy);">🏁</div>
+            <div class="map-overlay" style="bottom:30%;left:55%;">Old Port of Montreal</div>
+
+            <!-- Vehicle -->
+            <div class="map-vehicle" style="top:50%;left:50%;">🛺</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRIVERS PAGE -->
+    <div id="page-drivers" class="page-view">
+      <div class="drivers-layout">
+        <!-- Left: Driver list -->
+        <div>
+          <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--navy);margin-bottom:0.3rem;">Available Drivers</h2>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1.5rem;">Choose a driver to confirm your ride.</p>
+
+          <!-- Tabs -->
+          <div class="vehicle-tabs">
+            <button class="vehicle-tab active" onclick="filterVehicle('auto', this)">🛺 Auto</button>
+            <button class="vehicle-tab" onclick="filterVehicle('rikshaw', this)">🚲 Rikshaw</button>
+          </div>
+
+          <!-- Driver cards -->
+          <div class="driver-card" onclick="selectDriver(this, 'Ramesh Kumar')">
+            <div class="driver-avatar">
+              <div class="av" style="background:#8b5cf6;">RK</div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="driver-info">
+              <div class="driver-name">Ramesh Kumar <span class="driver-rating">★ 4.8</span></div>
+              <div class="driver-type">Auto</div>
+              <div class="driver-location">📍 Old Port of Montreal</div>
+              <div class="driver-avail">● Available</div>
+            </div>
+            <div class="driver-arrow">›</div>
+          </div>
+
+          <div class="driver-card" onclick="selectDriver(this, 'Sajid Ali')">
+            <div class="driver-avatar">
+              <div class="av" style="background:#3b82f6;">SA</div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="driver-info">
+              <div class="driver-name">Sajid Ali <span class="driver-rating">★ 4.7</span></div>
+              <div class="driver-type">Auto</div>
+              <div class="driver-location">📍 Old Port of Montreal</div>
+              <div class="driver-avail">● Available</div>
+            </div>
+            <div class="driver-arrow">›</div>
+          </div>
+
+          <div class="driver-card" onclick="selectDriver(this, 'Vikram Singh')">
+            <div class="driver-avatar">
+              <div class="av" style="background:#10b981;">VS</div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="driver-info">
+              <div class="driver-name">Vikram Singh <span class="driver-rating">★ 4.9</span></div>
+              <div class="driver-type">Auto</div>
+              <div class="driver-location">📍 Old Port of Montreal</div>
+              <div class="driver-avail">● Available</div>
+            </div>
+            <div class="driver-arrow">›</div>
+          </div>
+
+          <div class="driver-card" onclick="selectDriver(this, 'Imran Khan')">
+            <div class="driver-avatar">
+              <div class="av" style="background:#f97316;">IK</div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="driver-info">
+              <div class="driver-name">Imran Khan <span class="driver-rating">★ 4.6</span></div>
+              <div class="driver-type">Auto</div>
+              <div class="driver-location">📍 Old Port of Montreal</div>
+              <div class="driver-avail">● Available</div>
+            </div>
+            <div class="driver-arrow">›</div>
+          </div>
+        </div>
+
+        <!-- Right map -->
+        <div>
+          <div class="map-main" style="height:480px;">
+            <div class="map-bg">
+              <div class="map-road" style="width:100%;height:10px;top:42%;"></div>
+              <div class="map-road" style="width:10px;height:100%;left:38%;"></div>
+              <div class="map-road" style="width:10px;height:100%;left:68%;"></div>
+              <div class="map-road" style="width:100%;height:10px;top:72%;"></div>
+
+              <div class="map-pin" style="width:36px;height:36px;top:40%;left:36%;">📍</div>
+              <div class="map-overlay" style="top:30%;left:30%;">Your Location</div>
+
+              <div class="map-vehicle" style="top:55%;left:30%;font-size:1.6rem;">🛺</div>
+              <div class="map-vehicle" style="top:30%;left:60%;font-size:1.6rem;animation-delay:0.5s;">🛺</div>
+              <div class="map-vehicle" style="top:65%;left:55%;font-size:1.6rem;animation-delay:1s;">🛺</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRACKING PAGE -->
+    <div id="page-tracking" class="page-view">
+      <div class="tracking-layout">
+        <!-- Map -->
+        <div class="tracking-map">
+          <div class="map-bg" style="height:100%;">
+            <div class="map-road" style="width:100%;height:12px;top:45%;"></div>
+            <div class="map-road" style="width:12px;height:100%;left:40%;"></div>
+            <div class="map-road" style="width:12px;height:100%;left:70%;"></div>
+            <div class="map-road" style="width:100%;height:12px;top:75%;"></div>
+
+            <!-- Your location pin -->
+            <div class="map-pin" style="width:40px;height:40px;top:43%;left:38%;font-size:0.75rem;">📍</div>
+            <div class="map-overlay" style="top:33%;left:30%;">Your Location</div>
+
+            <!-- Destination -->
+            <div class="map-pin" style="width:38px;height:38px;bottom:20%;left:67%;background:var(--navy);font-size:0.7rem;">🏁</div>
+            <div class="map-overlay" style="bottom:28%;left:60%;">Old Port of Montreal</div>
+
+            <!-- Vehicle -->
+            <div class="map-vehicle" style="top:50%;left:52%;font-size:2.2rem;">🛺</div>
+
+            <!-- Arrival bubble -->
+            <div class="arrival-bubble">
+              <div class="arrival-label">Your driver arrives in</div>
+              <div class="arrival-time" id="countdown">3 min</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Driver info card -->
+        <div class="driver-info-card">
+          <div class="driver-info-header">
+            <div class="driver-info-av">RK</div>
+            <div style="flex:1;">
+              <div class="dname">Ramesh Kumar</div>
+              <div class="drating">★ 4.8</div>
+              <div class="dtype">Auto</div>
+              <div class="plate-badge">MH12 AB 1234</div>
+            </div>
+            <div class="vehicle-thumb">🛺</div>
+          </div>
+
+          <div class="action-btns">
+            <button class="action-btn" onclick="alert('Calling driver...')">
+              <span class="ab-icon">📞</span>
+              <span class="ab-label">Call</span>
+            </button>
+            <button class="action-btn" onclick="alert('Opening chat...')">
+              <span class="ab-icon">💬</span>
+              <span class="ab-label">Message</span>
+            </button>
+            <button class="action-btn cancel" onclick="cancelRide()">
+              <span class="ab-icon">✕</span>
+              <span class="ab-label">Cancel Ride</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  function showPage(page, el) {
+    document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function selectDest(dest) {
+    document.getElementById('destInput').value = dest;
+  }
+
+  function findDrivers() {
+    const dest = document.getElementById('destInput').value;
+    if (!dest) { alert('Please enter a destination first.'); return; }
+    const driversLink = document.querySelector('.sidebar-nav a:nth-child(2)');
+    showPage('drivers', document.querySelectorAll('.sidebar-nav a')[1]);
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    document.querySelectorAll('.sidebar-nav a')[1].classList.add('active');
+  }
+
+  function filterVehicle(type, el) {
+    document.querySelectorAll('.vehicle-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function selectDriver(card, name) {
+    document.querySelectorAll('.driver-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    setTimeout(() => {
+      showPage('tracking', null);
+      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+      document.querySelectorAll('.sidebar-nav a')[2].classList.add('active');
+      startCountdown();
+    }, 400);
+  }
+
+  function startCountdown() {
+    let secs = 180;
+    const el = document.getElementById('countdown');
+    const interval = setInterval(() => {
+      secs--;
+      if (secs <= 0) { el.textContent = 'Arriving now!'; clearInterval(interval); return; }
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      el.textContent = m > 0 ? `${m} min ${s}s` : `${s}s`;
+    }, 1000);
+  }
+
+  function cancelRide() {
+    if (confirm('Are you sure you want to cancel this ride?')) {
+      showPage('home', null);
+      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+      document.querySelectorAll('.sidebar-nav a')[0].classList.add('active');
+    }
+  }
+</script>
+<script>
+function showPage(pageId, el) {
+  // Hide all pages
+  document.querySelectorAll('.page-view').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  // Show selected page
+  const page = document.getElementById('page-' + pageId);
+  if (page) page.classList.add('active');
+
+  // Update sidebar active state
+  document.querySelectorAll('.sidebar-nav a').forEach(a => {
+    a.classList.remove('active');
+  });
+  if (el) el.classList.add('active');
+}
+
+// Driver card selection
+document.querySelectorAll('.driver-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.driver-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  });
+});
+
+// Vehicle tab switching
+document.querySelectorAll('.vehicle-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.vehicle-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

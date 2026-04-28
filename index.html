@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RideWave — Auto Sharing</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e1b4b,#4f46e5);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 6%;
+}
+
+.logo{
+  font-family:'Poppins';
+  font-weight:800;
+  font-size:1.8rem;
+}
+.logo span{color:#a78bfa;}
+
+/* BUTTONS */
+.btn{
+  padding:10px 22px;
+  border-radius:50px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-main{
+  background:linear-gradient(135deg,#8b5cf6,#6366f1);
+  color:white;
+}
+.btn-main:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 40px rgba(139,92,246,0.5);
+}
+
+.btn-dark{
+  background:rgba(255,255,255,0.15);
+  color:white;
+}
+
+/* HERO */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:80px 6%;
+  gap:40px;
+}
+
+/* LEFT */
+.hero-left{
+  animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.hero-left h1{
+  font-family:'Poppins';
+  font-size:3.5rem;
+  line-height:1.1;
+}
+
+.hero-left span{
+  background:linear-gradient(135deg,#c084fc,#a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-left p{
+  margin:20px 0;
+  color:#cbd5f5;
+}
+
+/* LIVE */
+.live{
+  background:rgba(255,255,255,0.15);
+  padding:6px 14px;
+  border-radius:50px;
+  display:inline-block;
+  margin-bottom:15px;
+}
+
+/* POINTS */
+.points{
+  margin-top:20px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.points span{
+  background:rgba(255,255,255,0.15);
+  padding:6px 12px;
+  border-radius:50px;
+  font-size:0.8rem;
+}
+
+/* MAP */
+.map{
+  width:420px;
+  height:300px;
+  border-radius:25px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#1e1b4b,#4f46e5);
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+
+/* ROUTE SVG */
+.route-svg{
+  position:absolute;
+  width:100%;
+  height:100%;
+}
+
+/* POINTS */
+.point{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:white;
+}
+
+.start{ top:200px; left:20px; }
+.mid{ top:120px; left:200px; }
+.end{ top:80px; left:380px; }
+
+/* AUTO */
+.auto{
+  position:absolute;
+  font-size:1.8rem;
+  offset-path: path("M20 200 Q100 50 200 120 T380 80");
+  animation: moveAuto 6s linear infinite;
+}
+
+@keyframes moveAuto{
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+/* CARD */
+.card{
+  position:absolute;
+  bottom:15px;
+  left:15px;
+  background:white;
+  color:black;
+  padding:12px;
+  border-radius:12px;
+  font-size:0.85rem;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* FEATURES */
+.features{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin-top:60px;
+  flex-wrap:wrap;
+}
+
+.f-card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  transition:0.3s;
+  width:220px;
+}
+
+.f-card:hover{
+  transform:translateY(-10px) scale(1.05);
+  background:rgba(255,255,255,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ride<span>Wave</span></div>
+  <div>
+   <button class="btn btn-dark" onclick="openDriver()">Driver</button>
+<button class="btn btn-main" onclick="openUser()">Ride</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="hero-left">
+
+<div class="live">🚗 10 autos sharing your route</div>
+
+<h1>
+Share Autos.<br>
+<span>Save Money.</span><br>
+Reach Faster ⚡
+</h1>
+
+<p>
+Join rides going your way. Split fare with others.  
+No waiting. No overpaying.
+</p>
+
+<div>
+<button class="btn btn-main" onclick="alert('Joining ride...')">📍 Join Ride</button>
+<button class="btn btn-dark" onclick="alert('Driver mode...')">🚕 Drive & Earn</button>
+</div>
+
+<div class="points">
+<span>💸 50% cheaper</span>
+<span>👥 shared seats</span>
+<span>⚡ fast pickup</span>
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="map">
+
+<svg class="route-svg" viewBox="0 0 400 300">
+  <path d="M20 200 Q100 50 200 120 T380 80"
+    stroke="#a78bfa"
+    stroke-width="3"
+    fill="none"
+    stroke-dasharray="6 6"/>
+</svg>
+
+<div class="auto">🛺</div>
+
+<div class="point start"></div>
+<div class="point mid"></div>
+<div class="point end"></div>
+
+<div class="card">
+3 seats filled · 1 left <br>
+₹40 per person
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+
+<div class="f-card">
+💸 <h3>Save Money</h3>
+<p>Split fare with others</p>
+</div>
+
+<div class="f-card">
+⚡ <h3>Fast Pickup</h3>
+<p>No waiting</p>
+</div>
+
+<div class="f-card">
+👥 <h3>Shared Rides</h3>
+<p>Travel smarter</p>
+</div>
+
+</section>
+
+<script>
+// LIVE COUNT UPDATE
+setInterval(()=>{
+  let num=Math.floor(Math.random()*10)+5;
+  document.querySelector(".live").innerText =
+  `🚗 ${num} autos sharing your route`;
+},2500);
+</script>
+<script>
+function openDriver() {
+    window.location.href = "driver.html";
+}
+
+function openUser() {
+    window.location.href = "user.html";
+}
+</script>
+
+</body>
+</html>
